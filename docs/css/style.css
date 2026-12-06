@@ -21,6 +21,9 @@
   --line: #e4e4e4;
   --side-bg: #f6f6f6;
   --side-w: 220px;
+  --code-bg: #fff;
+  --sel: #cfe8e4;
+  --error: #d2212d;
   --mono: 'Iosevka Drom Web', ui-monospace, monospace;
 }
 
@@ -35,6 +38,8 @@ html, body {
 }
 
 a { color: var(--accent); }
+
+::selection { background: var(--sel); }
 
 /* sidebar */
 
@@ -119,24 +124,30 @@ main {
 button {
   font: inherit;
   padding: 4px 12px;
-  border: 1px solid #aaa;
+  color: var(--fg);
+  border: 1px solid var(--line);
   border-radius: 4px;
   background: #fff;
   cursor: pointer;
 }
 
-button:hover:not(:disabled) { background: #f0f0f0; }
+button:hover:not(:disabled) { background: var(--side-bg); border-color: var(--accent); color: var(--accent); }
 button:disabled { cursor: not-allowed; opacity: 0.5; }
 button.busy { cursor: progress; }
 
 .device { color: #c90; font-weight: 600; }
 
 .editor {
-  background: #282c34;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
   min-height: 60px;
 }
 
-.editor.error { outline: 2px solid #d2212d; }
+.editor:focus-within { border-color: var(--accent); }
+
+.editor.error { outline: 2px solid var(--error); }
 
 .editor > button { margin: 4px; }
 
@@ -146,16 +157,24 @@ button.busy { cursor: progress; }
 }
 
 .skin-editor .editor { flex: 1; min-height: 528px; min-width: 0; }
-.skin-preview { width: 176px; background: #eee; }
+.skin-preview { width: 176px; background: var(--side-bg); border: 1px solid var(--line); border-left: 0; }
 
 .progress { font-family: var(--mono); min-height: 1.5em; margin: 0.5rem 0; }
 
-.xterm-box { margin: 0.5rem 0; }
+.xterm-box {
+  margin: 0.5rem 0;
+  padding: 4px;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.xterm-box .xterm-viewport { background: var(--code-bg) !important; }
 
 kbd {
   font-family: var(--mono);
   padding: 0 4px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--line);
   border-radius: 3px;
-  background: #f6f6f6;
+  background: var(--side-bg);
 }
